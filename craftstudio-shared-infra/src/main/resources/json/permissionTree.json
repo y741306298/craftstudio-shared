@@ -1,0 +1,391 @@
+﻿{
+  "nodes": [
+    {
+      "name": "数据看板",
+      "permission": "admin:dashboard:read",
+      "router": "/dashboard",
+      "type": "menu",
+      "children": []
+    },
+    {
+      "name": "订单管理",
+      "permission": "admin:order:read",
+      "router": "/order/list",
+      "type": "menu",
+      "children": []
+    },
+    {
+      "name": "企业管理",
+      "permission": "admin:org:read",
+      "router": "/org",
+      "type": "menu",
+      "children": [
+        {
+          "name": "企业列表",
+          "permission": "admin:org:read",
+          "router": "/org/list",
+          "type": "menu",
+          "children": [
+            {
+              "name": "审核通过",
+              "permission": "admin:org:read",
+              "type": "tab",
+              "router": "/org/list",
+              "children": [
+                {
+                  "name": "查看",
+                  "permission": "admin:order:read",
+                  "type": "button",
+                  "router": "/org/list",
+                  "children": []
+                },
+                {
+                  "name": "更多订单",
+                  "permission": "admin:order:read",
+                  "type": "button",
+                  "router": "/org/list",
+                  "children": []
+                },
+                {
+                  "name": "订单统计",
+                  "permission": "admin:statistics:read",
+                  "type": "button",
+                  "router": "/org/list",
+                  "children": []
+                },
+                {
+                  "name": "分期充值计划",
+                  "permission": "admin:fundingschedule:read",
+                  "type": "button",
+                  "router": "/org/list",
+                  "children": []
+                },
+                {
+                  "name": "充值",
+                  "permission": "admin:fundingschedule:read",
+                  "type": "button",
+                  "router": "/org/list",
+                  "children": [
+                    {
+                      "name": "平台",
+                      "permission": "admin:fundingschedule:write",
+                      "type": "button",
+                      "router": "/org/list",
+                      "children": [
+                      ]
+                    },
+                    {
+                      "name": "工厂",
+                      "permission": "admin:fundingschedule:write",
+                      "type": "button",
+                      "router": "/org/list",
+                      "children": [
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "name": "价格配置",
+                  "permission": "admin:price_org:read",
+                  "type": "button",
+                  "router": "/org/list",
+                  "children": [
+                    {
+                      "name": "成品商品",
+                      "permission": "admin:price_org:read",
+                      "type": "tab",
+                      "router": "/org/list",
+                      "children": [
+                      ]
+                    },
+                    {
+                      "name": "工艺",
+                      "permission": "admin:price_org:read",
+                      "type": "tab",
+                      "router": "/org/list",
+                      "children": [
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "待审核",
+              "permission": "admin:org:read",
+              "type": "tab",
+              "router": "/org/list",
+              "children": [
+                {
+                  "name": "批准",
+                  "permission": "admin:org:write",
+                  "type": "button",
+                  "router": "/org/list",
+                  "children": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "地址审核",
+          "permission": "admin:org_consignee:read",
+          "router": "/org/consignees-review",
+          "type": "menu",
+          "children": [
+            {
+              "name": "审核通过",
+              "permission": "admin:org_consignee:write",
+              "type": "button",
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "工厂管理",
+      "permission": "admin:mf:read",
+      "router": "/rmf",
+      "type": "menu",
+      "children": [
+        {
+          "name": "工厂列表",
+          "permission": "admin:mf:read",
+          "router": "/rmf/list",
+          "type": "menu",
+          "children": [
+            {
+              "name": "利润方式",
+              "permission": "admin:mf:write",
+              "type": "button",
+              "children": []
+            },
+            {
+              "name": "查看",
+              "permission": "admin:mf:read",
+              "type": "button",
+              "children": [
+                {
+                  "name": "成品品类",
+                  "permission": "admin:mf:read",
+                  "type": "tab",
+                  "children": []
+                },
+                {
+                  "name": "工艺",
+                  "permission": "admin:mf:read",
+                  "type": "tab",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "name": "订单统计",
+              "permission": "admin:statistics:read",
+              "type": "button",
+              "children": []
+            },
+            {
+              "name": "结算",
+              "permission": "admin:mf:read",
+              "type": "button",
+              "children": [
+                {
+                  "name": "结算",
+                  "permission": "admin:mf:write",
+                  "type": "button",
+                  "children": []
+                },
+                {
+                  "name": "结算记录",
+                  "permission": "admin:mf:read",
+                  "type": "button",
+                  "children": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "服务区域",
+          "permission": "admin:service_zone:read",
+          "router": "/admin/rmf/service-area",
+          "type": "menu",
+          "children": [
+            {
+              "name": "服务区域设置",
+              "permission": "admin:service_zone:read",
+              "type": "button",
+              "children": [
+                {
+                  "name": "添加",
+                  "permission": "admin:service_zone:write",
+                  "type": "button",
+                  "children": []
+                },
+                {
+                  "name": "降低优先级",
+                  "permission": "admin:service_zone:write",
+                  "type": "button",
+                  "children": []
+                },
+                {
+                  "name": "提升优先级",
+                  "permission": "admin:service_zone:write",
+                  "type": "button",
+                  "children": []
+                },
+                {
+                  "name": "移除",
+                  "permission": "admin:service_zone:write",
+                  "type": "button",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "name": "区域订单统计",
+              "permission": "admin:statistics:read",
+              "type": "button",
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "平台基准价",
+      "permission": "admin:price_platform:read",
+      "router": "/platform-base-price",
+      "type": "menu",
+      "children": [
+        {
+          "name": "成品品类",
+          "permission": "admin:price_platform:read",
+          "type": "tab",
+          "children": [
+            {
+              "name": "价格配置",
+              "permission": "admin:price_platform:write",
+              "type": "button",
+              "children": []
+            },
+            {
+              "name": "参考工厂配置",
+              "permission": "admin:mf:read",
+              "type": "button",
+              "children": []
+            }
+          ]
+        },
+        {
+          "name": "工艺",
+          "permission": "admin:price_platform:read",
+          "type": "tab",
+          "children": [
+            {
+              "name": "价格配置",
+              "permission": "admin:price_platform:write",
+              "type": "button",
+              "children": []
+            },
+            {
+              "name": "参考工厂配置",
+              "permission": "admin:mf:read",
+              "type": "button",
+              "children": []
+            }
+          ]
+        },
+        {
+          "name": "同步工厂配置",
+          "permission": "admin:mf:read",
+          "type": "tab",
+          "children": [
+            {
+              "name": "同步",
+              "permission": "admin:price_platform:write",
+              "type": "button",
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "系统设置",
+      "permission": "admin:system:read",
+      "type": "menu",
+      "router": "/system",
+      "children": [
+        {
+          "name": "企业创建审核",
+          "permission": "admin:system:write",
+          "type": "switch",
+          "children": []
+        },
+        {
+          "name": "企业收货地址审核",
+          "permission": "admin:system:write",
+          "type": "switch",
+          "children": []
+        }
+      ]
+    },
+    {
+      "name": "管理员",
+      "permission": "admin:admin:read",
+      "type": "menu",
+      "children": [
+        {
+          "name": "管理员",
+          "permission": "admin:admin:read",
+          "type": "menu",
+          "router": "/admin/list",
+          "children": [
+            {
+              "name": "添加",
+              "permission": "admin:admin:write",
+              "type": "button",
+              "children": []
+            },
+            {
+              "name": "修改",
+              "permission": "admin:admin:write",
+              "type": "button",
+              "children": []
+            },
+            {
+              "name": "删除",
+              "permission": "admin:admin:write",
+              "type": "button",
+              "children": []
+            }
+          ]
+        },
+        {
+          "name": "权限管理",
+          "permission": "admin:permission:read",
+          "type": "menu",
+          "router": "/admin/permission/list",
+          "children": []
+        }
+      ]
+    },
+    {
+      "name": "客服坐席",
+      "permission": "admin:ccc:read",
+      "type": "menu",
+      "router": "/ccc/workbench",
+      "children": []
+    },
+    {
+      "name": "数据大屏",
+      "permission": "admin:statistics:read",
+      "type": "direct",
+      "router": "/data-platform",
+      "children": []
+    }
+  ]
+}

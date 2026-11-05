@@ -1,0 +1,49 @@
+[
+  {
+    "id": "1",
+    "name": "超级管理员策略",
+    "desc": "超级管理员策略",
+    "adminPolicyStatements": [
+      {
+        "effect": "Allow",
+        "adminPermissionIds": [
+          "*:*:*"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "2",
+    "name": "客服策略",
+    "desc": "客服权限的策略",
+    "adminPolicyStatements": [
+      {
+        "effect": "Allow",
+        "adminPermissionIds": [
+          "admin:order:read",
+          "admin:ccc:read"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "3",
+    "name": "运营策略",
+    "desc": "运营权限的策略",
+    "adminPolicyStatements": [
+      {
+        "effect": "Allow",
+        "adminPermissionIds": [
+            "*:*:*"
+        ]
+      },
+      {
+        "effect": "Deny",
+        "adminPermissionIds": [
+          "admin:ccc:read",
+          "admin:admin:write"
+        ]
+      }
+    ]
+  }
+]
