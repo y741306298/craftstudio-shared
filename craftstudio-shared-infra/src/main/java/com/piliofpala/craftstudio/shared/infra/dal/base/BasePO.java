@@ -45,6 +45,7 @@ public abstract class BasePO<ID, DO extends BaseEntity<ID>> {
             po.fromDO(_do);
             return po;
         }catch (Exception e){
+            e.printStackTrace();
             throw new RuntimeException("无法创建PO");
         }
 

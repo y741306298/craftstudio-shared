@@ -24,8 +24,8 @@ public class ImageEditDraftDTO {
                 return JSONObject.from(this).toJavaObject(Text.class);
             }else if(containsKey("file")) {
                 return JSONObject.from(this).toJavaObject(Image.class);
-            }else {
-                throw BusinessNotAllowException.badParamsException("不支持的组件类型：" + this);
+            }else {// 目前只有Text和Image，用Image兜底
+                return JSONObject.from(this).toJavaObject(Image.class);
             }
         }
     }

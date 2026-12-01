@@ -14,7 +14,6 @@ import com.piliofpala.craftstudio.shared.domain.product.mtoproduct.vo.ProcessPar
 import com.piliofpala.craftstudio.shared.domain.product.mtoproduct.vo.params.*;
 import com.piliofpala.craftstudio.shared.domain.product.processmeta.ProcessParamMetaPresetType;
 import com.piliofpala.craftstudio.shared.domain.product.processmeta.ProcessParamMetaType;
-
 import java.util.*;
 
 public class MTOProductSpecDTO {
@@ -23,7 +22,16 @@ public class MTOProductSpecDTO {
      */
     public static class ProcessParamDTO extends HashMap<String, Object> {
         public ProcessParam toDO() {
-            ProcessParamMetaType type = ProcessParamMetaType.valueOf((String) get("type"));
+            var typeValue = castOrNull(get("type"), String.class);
+            if(typeValue == null){
+                throw BusinessNotAllowException.badParamsException("无效的 type: "+get("type"));
+            }
+            ProcessParamMetaType type = null;
+            try {
+                type = ProcessParamMetaType.valueOf(typeValue);
+            } catch (IllegalArgumentException | NullPointerException e) {
+                throw BusinessNotAllowException.badParamsException("无效的 type: " + typeValue);
+            }
             ProcessParam param = null;
             if(ProcessParamMetaType.ACC == type){
                 param = new AccessoryParam(
@@ -84,7 +92,48 @@ public class MTOProductSpecDTO {
                             "无效的矩形边参数:%s", edgesValue
                     ));
                 }
+            }else if(ProcessParamMetaType.LINES == type){
+                var linesValue = castOrNull(get("lines"), Collection.class);
+                if (linesValue == null) {
+                    throw BusinessNotAllowException.badParamsException(String.format(
+                            "无效的LINES参数:%s", get("lines")
+                    ));
+                }
+                var lines = new ArrayList<LinesParam.Line>();
+                for (Object lineValue : linesValue) {
+                    var lineMap = castOrNull(lineValue, Map.class);
+                    if(lineMap == null) {
+                        throw BusinessNotAllowException.badParamsException(String.format(
+                                "无效的直线参数:%s", get("lineValue")
+                        ));
+                    }
+                    var startValue = castOrNull(lineMap.get("start"), Map.class);
+                    var endValue = castOrNull(lineMap.get("end"), Map.class);
+                    if(startValue == null || endValue == null) {
+                        throw BusinessNotAllowException.badParamsException(String.format(
+                                "无效的start或者end参数:start=>%s，end=>%s", lineMap.get("start"), lineMap.get("end")
+                        ));
+                    }
+                    var startXValue = startValue.get("x");
+                    var startYValue = startValue.get("y");
+                    var endXValue = endValue.get("x");
+                    var endYValue = endValue.get("y");
+                    if(!(startXValue instanceof Number) ||
+                            !(startYValue instanceof Number) ||
+                            !(endXValue instanceof Number) ||
+                            !(endYValue instanceof Number)){
+                        throw BusinessNotAllowException.badParamsException(String.format(
+                                "无效的start或者end参数:start=>%s，end=>%s", lineMap.get("start"), lineMap.get("end")
+                        ));
+                    }
+                    var line = new LinesParam.Line();
+                    line.setStart(new Point2D(((Number)startXValue).floatValue(), ((Number)startYValue).floatValue()));
+                    line.setEnd(new Point2D(((Number)endXValue).floatValue(), ((Number)endYValue).floatValue()));
+                    lines.add(line);
+                }
+                param = new LinesParam(lines);
             }
+
             param.setProcessParamMetaId((String) get("processParamMetaId"));
             var processParamMetaSnapshot = get("processParamMetaSnapshot");
             if(!(processParamMetaSnapshot instanceof Map<?,?> processParamMetaSnapshotMap)){
@@ -98,6 +147,10 @@ public class MTOProductSpecDTO {
             );
             param.setProcessParamMetaSnapshot(snapshot);
             return param;
+        }
+
+        private  <T> T castOrNull(Object o, Class<T> type) {
+            return type.isInstance(o) ? type.cast(o) : null;
         }
 
         public static ProcessParamDTO fromDO(ProcessParam processParam) {
@@ -134,6 +187,10 @@ public class MTOProductSpecDTO {
                 case RectEdgeSelectionParam rectEdgeSelectionParam -> {
                     dto.put("type", ProcessParamMetaType.RECT_EDGE_SELECTION);
                     dto.put("edges", rectEdgeSelectionParam.getEdges());
+                }
+                case LinesParam linesParam -> {
+                    dto.put("type", ProcessParamMetaType.LINES);
+                    dto.put("lines", linesParam.getLines());
                 }
                 default -> {
                 }

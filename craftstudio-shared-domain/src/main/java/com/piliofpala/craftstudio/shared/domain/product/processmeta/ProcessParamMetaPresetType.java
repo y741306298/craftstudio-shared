@@ -6,5 +6,7 @@ public enum ProcessParamMetaPresetType {
     CONTOUR_SLICE_IMG,//异形切割图
     BACK_IMG,//反面不同画面
     BACK_SAME_IMG,//反面相同画面
+    BACK_SLOT,//背部开槽
+    BACK_SCORING//背部划切（即开背）
 
 }

@@ -6,5 +6,6 @@ public enum ProcessParamMetaType {
     HOLE,
     PADDING,
     SLICE,
-    RECT_EDGE_SELECTION
+    RECT_EDGE_SELECTION,
+    LINES
 }
